@@ -21,6 +21,15 @@ document.addEventListener("DOMContentLoaded", () => {
         const spotsLeft = details.max_participants - details.participants.length;
 
         // Build participants section
+        const escapeHtml = (s) =>
+          String(s).replace(/[&<>"']/g, (c) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c]));
+
         const participantsSection =
           details.participants.length > 0
             ? `
@@ -31,12 +40,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 .map(
                   (participant) => `
                 <li>
-                  <span class="participant-email">${participant}</span>
+                  <span class="participant-email">${escapeHtml(participant)}</span>
                   <button
+                    type="button"
                     class="delete-participant"
-                    title="Unregister ${participant}"
-                    data-activity="${name}"
-                    data-email="${participant}"
+                    aria-label="Unregister ${escapeHtml(participant)}"
+                    title="Unregister ${escapeHtml(participant)}"
+                    data-activity="${escapeHtml(name)}"
+                    data-email="${escapeHtml(participant)}"
                   >\u2715</button>
                 </li>`
                 )
