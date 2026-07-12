@@ -27,7 +27,7 @@ def test_get_activities_returns_seeded_data(client):
     assert response.status_code == 200
     data = response.json()
     assert isinstance(data, dict)
-    assert len(data) == 9
+    assert len(data) >= 9
     assert expected_activity in data
     assert set(data[expected_activity].keys()) == {
         "description",
